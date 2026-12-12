@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://precioaldia.es/sitemap-index.xml
