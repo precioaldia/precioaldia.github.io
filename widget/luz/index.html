@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Precio de la luz ahora · PrecioAlDia</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://precioaldia.es/luz/"><style>
+      :root {
+        --bg: #ffffff;
+        --fg: #10202b;
+        --muted: #5b6b75;
+        --line: #dde3e7;
+        --cheap: #0b6b3e;
+        --mid: #9a6400;
+        --high: #c0321b;
+        --cheap-fill: #0b6b3e;
+        --mid-fill: #f2ad1f;
+        --high-fill: #e5432b;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-tema='claro']) {
+          --bg: #111b22;
+          --fg: #e8eef2;
+          --muted: #9db0bb;
+          --line: #26343d;
+          --cheap: #4cc08b;
+          --mid: #e2a63a;
+          --high: #ee7a64;
+          --cheap-fill: #4cc08b;
+          --mid-fill: #f0b43c;
+          --high-fill: #f07a63;
+        }
+      }
+      :root[data-tema='oscuro'] {
+        --bg: #111b22;
+        --fg: #e8eef2;
+        --muted: #9db0bb;
+        --line: #26343d;
+        --cheap: #4cc08b;
+        --mid: #e2a63a;
+        --high: #ee7a64;
+        --cheap-fill: #4cc08b;
+        --mid-fill: #f0b43c;
+        --high-fill: #f07a63;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.4 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      .w {
+        padding: 12px 14px 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .k {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--muted);
+        margin: 0;
+      }
+      .v {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+      }
+      .v small {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .v.cheap {
+        color: var(--cheap);
+      }
+      .v.mid {
+        color: var(--mid);
+      }
+      .v.high {
+        color: var(--high);
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 48px;
+      }
+      .bars i {
+        flex: 1;
+        border-radius: 2px 2px 0 0;
+        opacity: 0.85;
+      }
+      .bars i.now {
+        opacity: 1;
+        outline: 2px solid var(--fg);
+        outline-offset: 1px;
+      }
+      .cheap-fill {
+        background: var(--cheap-fill);
+      }
+      .mid-fill {
+        background: var(--mid-fill);
+      }
+      .high-fill {
+        background: var(--high-fill);
+      }
+      .best {
+        margin: 0;
+        font-size: 14px;
+      }
+      .src {
+        margin-top: auto;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .src a {
+        color: inherit;
+        font-weight: 600;
+      }
+    </style></head><body><div class="w"><p class="k" id="k">Precio de la luz ahora (PVPC)</p><p class="v" id="v">— <small>€/kWh</small></p><div class="bars" id="bars" aria-hidden="true"></div><p class="best" id="best"></p><p class="src">Datos: <a href="https://precioaldia.es/luz/?utm_source=widget" target="_blank" rel="noopener">PrecioAlDia</a> · Red Eléctrica</p></div><script>(function(){const days = {"2026-12-25":{"h":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"v":[208,185,185.3,179.4,169.8,169.9,174.7,177.2,184,153.6,133.5,103.5,103.8,106.7,95,100.1,140.6,194.8,209,210.8,210.6,213.3,211.3,204.2]},"2026-12-26":{"h":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"v":[181,171.5,170.1,172,173.1,173.7,177.4,185,187,154.3,124.2,113.4,111.7,101.9,107.9,113.5,133,169.8,204.3,203.3,212.8,204.3,181.3,158.9]},"2026-12-27":{"h":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"v":[151.6,150.2,148.1,136.8,128.8,127.2,125.9,122.9,136.3,124.5,91.6,61.2,57.8,60.7,61.4,75.2,119.3,154.4,160.5,164.2,171.6,177.5,168.2,149.2]}};
+
+      (function () {
+        var q = new URLSearchParams(location.search).get('tema');
+        if (q === 'claro' || q === 'oscuro') document.documentElement.setAttribute('data-tema', q);
+        var now = new Date();
+        var date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(now);
+        var hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Madrid' }).format(now));
+        var day = days[date];
+        var v = day && day.v;
+        var fmt = function (x) {
+          return (x / 1000).toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        };
+        if (!v) {
+          document.getElementById('v').textContent = 'Sin datos de hoy';
+          return;
+        }
+        // Tercios del día, como en la web: las 8 horas más baratas, las 8 más caras y el resto
+        var s = v.slice().sort(function (a, b) {
+          return a - b;
+        });
+        var lo = s[7],
+          hi = s[s.length - 8];
+        var tier = function (x) {
+          return x <= lo ? 'cheap' : x >= hi ? 'high' : 'mid';
+        };
+        // Los días del cambio de hora tienen 23 o 25 horas: se busca la hora, no la posición
+        var idx = Math.max(0, day.h.indexOf(hour));
+        var cur = v[idx];
+        var max = Math.max.apply(null, v);
+        var el = document.getElementById('v');
+        el.className = 'v ' + tier(cur);
+        el.innerHTML = fmt(cur) + ' <small>€/kWh</small>';
+        var pad = function (h) {
+          return String(h).padStart(2, '0');
+        };
+        document.getElementById('k').textContent = 'Precio de la luz ahora (' + pad(hour) + '–' + pad((hour + 1) % 24) + ' h)';
+        var bars = document.getElementById('bars');
+        v.forEach(function (x, i) {
+          var b = document.createElement('i');
+          b.className = tier(x) + '-fill' + (i === idx ? ' now' : '');
+          b.style.height = Math.max(8, Math.round((x / max) * 100)) + '%';
+          bars.appendChild(b);
+        });
+        var hMin = day.h[v.indexOf(s[0])];
+        document.getElementById('best').innerHTML =
+          'Más barata hoy: <b>' + pad(hMin) + '–' + pad(hMin + 1) + ' h</b> (' + fmt(s[0]) + ' €/kWh)';
+      })();
+    })();</script></body></html>
