@@ -1,0 +1,1 @@
+import{t as e}from"./DygEbaNj.js";e(async()=>{let{onLCP:e2,onCLS:t,onINP:n}=await import("./CMUBx256.js");return{onLCP:e2,onCLS:t,onINP:n}},[]).then(({onLCP:e2,onCLS:t,onINP:n})=>{let r=e3=>window.umami?.track(`web_vital`,{name:e3.name,value:Math.round(e3.name===`CLS`?e3.value*1e3:e3.value)});e2(r),t(r),n(r)});
